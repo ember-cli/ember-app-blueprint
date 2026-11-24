@@ -23,7 +23,7 @@ import emberTemplateLintMigration from 'eslint-plugin-ember/configs/template-lin
 import qunit from 'eslint-plugin-qunit';
 import n from 'eslint-plugin-n';
 
-import babelParser from '@babel/eslint-parser/experimental-worker';
+import babelParser from '@babel/eslint-parser';
 
 const esmParserOptions = {
   ecmaFeatures: { modules: true },
