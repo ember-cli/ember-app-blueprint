@@ -49,7 +49,7 @@
     "@glint/ember-tsc": "^1.14.5",
     "@glint/template": "^1.11.2",
     "@glint/tsserver-plugin": "^2.7.18<% } %>",
-    "@rolldown/plugin-babel": "^0.3.1<% if (typescript) { %>",
+    "@rolldown/plugin-babel": "^0.3.2<% if (typescript) { %>",
     "@types/qunit": "^2.19.14",
     "@types/rsvp": "^4.0.9<% } %><% if (warpDrive) { %>",
     "@warp-drive/core": "~5.8.2",
