@@ -2,7 +2,7 @@
 # Automates "Beta release from the `beta` branch" in RELEASE.md.
 # Safe to re-run: each step skips itself when its work is already done.
 #
-# Usage: scripts/promote-alpha.sh
+# Usage: scripts/promote-alpha-to-beta.sh
 set -o errexit -o nounset -o pipefail
 
 repo=ember-cli/ember-app-blueprint
@@ -84,7 +84,10 @@ merge() {
   git commit --no-edit
 }
 
-if git show-ref --verify --quiet "refs/heads/$branch"; then
+# git refuses to switch during a merge, even to the current branch.
+if [[ $(git branch --show-current) == "$branch" ]]; then
+  echo "already on $branch"
+elif git show-ref --verify --quiet "refs/heads/$branch"; then
   git switch "$branch"
 else
   git switch --no-track --create "$branch" origin/beta

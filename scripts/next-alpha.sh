@@ -86,7 +86,10 @@ merge() {
   git commit --no-edit
 }
 
-if git show-ref --verify --quiet "refs/heads/$branch"; then
+# git refuses to switch during a merge, even to the current branch.
+if [[ $(git branch --show-current) == "$branch" ]]; then
+  echo "already on $branch"
+elif git show-ref --verify --quiet "refs/heads/$branch"; then
   git switch "$branch"
 else
   git switch --no-track --create "$branch" origin/main
