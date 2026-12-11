@@ -1,20 +1,30 @@
 # Changelog
 
-## Release (2026-11-13)
+## Release (2026-12-11)
 
-* @ember/app-blueprint 7.5.0-beta.1 (minor)
+* @ember/app-blueprint 7.5.1 (patch)
+
+#### :bug: Bug Fix
+* `@ember/app-blueprint`
+  * [#357](https://github.com/ember-cli/ember-app-blueprint/pull/357) Update ember-cli to 7.5 ([@NullVoxPopuli](https://github.com/NullVoxPopuli))
+
+#### Committers: 1
+- [@NullVoxPopuli](https://github.com/NullVoxPopuli)
+
+## Release (2026-12-11)
+
+* @ember/app-blueprint 7.5.0 (minor)
 
 #### :rocket: Enhancement
 * `@ember/app-blueprint`
+  * [#355](https://github.com/ember-cli/ember-app-blueprint/pull/355) Promote Beta and update all dependencies for 7.5 release ([@NullVoxPopuli](https://github.com/NullVoxPopuli))
   * [#346](https://github.com/ember-cli/ember-app-blueprint/pull/346) Prepare 7.5-beta ([@NullVoxPopuli](https://github.com/NullVoxPopuli))
-  * [#342](https://github.com/ember-cli/ember-app-blueprint/pull/342) Promote Beta and update all dependencies for 7.4 release ([@NullVoxPopuli](https://github.com/NullVoxPopuli))
   * [#338](https://github.com/ember-cli/ember-app-blueprint/pull/338) Use useRecommendedStore and drop @warp-drive/legacy ([@NullVoxPopuli-ai-agent](https://github.com/NullVoxPopuli-ai-agent))
   * [#336](https://github.com/ember-cli/ember-app-blueprint/pull/336) Upgrade qunit to v3 and ember-welcome-page to 8.0.6 in the app blueprint ([@NullVoxPopuli-ai-agent](https://github.com/NullVoxPopuli-ai-agent))
   * [#335](https://github.com/ember-cli/ember-app-blueprint/pull/335) Prepare 7.5 Alpha ([@mansona](https://github.com/mansona))
 
 #### :bug: Bug Fix
 * `@ember/app-blueprint`
-  * [#344](https://github.com/ember-cli/ember-app-blueprint/pull/344) Update ember-cli to 7.4 ([@NullVoxPopuli](https://github.com/NullVoxPopuli))
   * [#333](https://github.com/ember-cli/ember-app-blueprint/pull/333) Don't pass --cache to eslint in TypeScript apps ([@aklkv](https://github.com/aklkv))
 
 #### Committers: 4
