@@ -2,6 +2,23 @@
 
 ## Release (2026-12-11)
 
+* @ember/app-blueprint 7.7.0-alpha.1 (minor)
+
+#### :rocket: Enhancement
+* `@ember/app-blueprint`
+  * [#361](https://github.com/ember-cli/ember-app-blueprint/pull/361) Prepare 7.7-alpha ([@NullVoxPopuli](https://github.com/NullVoxPopuli))
+  * [#359](https://github.com/ember-cli/ember-app-blueprint/pull/359) Prepare 7.6-beta ([@NullVoxPopuli](https://github.com/NullVoxPopuli))
+  * [#355](https://github.com/ember-cli/ember-app-blueprint/pull/355) Promote Beta and update all dependencies for 7.5 release ([@NullVoxPopuli](https://github.com/NullVoxPopuli))
+
+#### :bug: Bug Fix
+* `@ember/app-blueprint`
+  * [#357](https://github.com/ember-cli/ember-app-blueprint/pull/357) Update ember-cli to 7.5 ([@NullVoxPopuli](https://github.com/NullVoxPopuli))
+
+#### Committers: 1
+- [@NullVoxPopuli](https://github.com/NullVoxPopuli)
+
+## Release (2026-12-11)
+
 * @ember/app-blueprint 7.6.0-beta.1 (minor)
 
 #### :rocket: Enhancement
