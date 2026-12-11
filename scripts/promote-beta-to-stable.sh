@@ -2,7 +2,7 @@
 # Automates "Initial Stable Release from the `release` branch" in RELEASE.md.
 # Safe to re-run: each step skips itself when its work is already done.
 #
-# Usage: scripts/promote-beta.sh [major.minor]   (default: from release-plan-X-Y branch name)
+# Usage: scripts/promote-beta-to-stable.sh [major.minor]   (default: from release-plan-X-Y branch name)
 set -o errexit -o nounset -o pipefail
 
 repo=ember-cli/ember-app-blueprint
@@ -26,7 +26,10 @@ protected=(
 
 git fetch origin
 
-if git show-ref --verify --quiet "refs/heads/$branch"; then
+# git refuses to switch during a merge, even to the current branch.
+if [[ $(git branch --show-current) == "$branch" ]]; then
+  echo "already on $branch"
+elif git show-ref --verify --quiet "refs/heads/$branch"; then
   git switch "$branch"
 else
   git switch --no-track --create "$branch" origin/release

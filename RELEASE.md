@@ -35,7 +35,7 @@ You can use [this saved search](https://github.com/ember-cli/ember-app-blueprint
 
 ### Initial Stable Release from the `release` branch
 
-- run `scripts/promote-beta.sh <major.minor>` e.g. `scripts/promote-beta.sh 6.4`
+- run `scripts/promote-beta-to-stable.sh <major.minor>` e.g. `scripts/promote-beta-to-stable.sh 6.4`
   - if the script stops on merge conflicts, resolve them, `git add` the files, and run the script again
 
 <details><summary>How to do what the script does manually</summary>
@@ -102,12 +102,12 @@ You can use [this saved search](https://github.com/ember-cli/ember-app-blueprint
 - check that the `Prepare Release` PR has been correctly opened by `release-plan`
   - note: if there are a lot of unrelated PRs (e.g. for previous releases) that you don't want in the release notes you can add the `ignore` label to them
 - Merge the `Prepare Release` branch when you are ready to release
-- Check the `Release Stable` GitHub action to make sure the release succeeded
+- Check the `Publish` GitHub action to make sure the release succeeded
 
 
 ### Beta release from the `beta` branch
 
-- run `scripts/promote-alpha.sh`
+- run `scripts/promote-alpha-to-beta.sh`
   - the script reads the alpha version from `origin/main`, and makes a branch like `merge-release-6-5`
   - if the script stops on merge conflicts, resolve them, `git add` the files, and run the script again
 
@@ -150,7 +150,7 @@ You can use [this saved search](https://github.com/ember-cli/ember-app-blueprint
   - note: the release-plan config will automatically make this version a pre-release
   - note: if there are a lot of PRs for previous releases that you don't want in the release notes you can add the `ignore` label to them
 - Merge the `Prepare Beta Release` when you are ready to release the next beta version
-- Check the `Release Beta` GitHub action to make sure the release succeeded
+- Check the `Publish` GitHub action to make sure the release succeeded
 
 
 ### Alpha release from the `main` branch
@@ -195,7 +195,7 @@ You can use [this saved search](https://github.com/ember-cli/ember-app-blueprint
   - note: the release-plan config will automatically make this version a pre-release
   - note: if there are a lot of PRs for previous releases that you don't want in the release notes you can add the `ignore` label to them
 - Merge the `Prepare Alpha Release` when you are ready to release the next alpha version
-- Check the `Release Alpha` GitHub action to make sure the release succeeded
+- Check the `Publish` GitHub action to make sure the release succeeded
 
 ### Update all packages
 
