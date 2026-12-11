@@ -2,6 +2,26 @@
 
 ## Release (2026-12-11)
 
+* @ember/app-blueprint 7.6.0-beta.1 (minor)
+
+#### :rocket: Enhancement
+* `@ember/app-blueprint`
+  * [#359](https://github.com/ember-cli/ember-app-blueprint/pull/359) Prepare 7.6-beta ([@NullVoxPopuli](https://github.com/NullVoxPopuli))
+  * [#355](https://github.com/ember-cli/ember-app-blueprint/pull/355) Promote Beta and update all dependencies for 7.5 release ([@NullVoxPopuli](https://github.com/NullVoxPopuli))
+  * [#350](https://github.com/ember-cli/ember-app-blueprint/pull/350) Proposal: lint templates with eslint-plugin-ember instead of ember-template-lint ([@aklkv](https://github.com/aklkv))
+  * [#353](https://github.com/ember-cli/ember-app-blueprint/pull/353) Drop Node 20 and test on Node 26 ([@aklkv](https://github.com/aklkv))
+  * [#348](https://github.com/ember-cli/ember-app-blueprint/pull/348) Prepare 7.6-alpha ([@NullVoxPopuli](https://github.com/NullVoxPopuli))
+
+#### :bug: Bug Fix
+* `@ember/app-blueprint`
+  * [#357](https://github.com/ember-cli/ember-app-blueprint/pull/357) Update ember-cli to 7.5 ([@NullVoxPopuli](https://github.com/NullVoxPopuli))
+
+#### Committers: 2
+- Alexey Kulakov ([@aklkv](https://github.com/aklkv))
+- [@NullVoxPopuli](https://github.com/NullVoxPopuli)
+
+## Release (2026-12-11)
+
 * @ember/app-blueprint 7.5.1 (patch)
 
 #### :bug: Bug Fix
