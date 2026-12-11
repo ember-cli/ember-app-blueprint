@@ -1,5 +1,27 @@
 # Changelog
 
+## Release (2026-12-11)
+
+* @ember/app-blueprint 7.5.0 (minor)
+
+#### :rocket: Enhancement
+* `@ember/app-blueprint`
+  * [#355](https://github.com/ember-cli/ember-app-blueprint/pull/355) Promote Beta and update all dependencies for 7.5 release ([@NullVoxPopuli](https://github.com/NullVoxPopuli))
+  * [#346](https://github.com/ember-cli/ember-app-blueprint/pull/346) Prepare 7.5-beta ([@NullVoxPopuli](https://github.com/NullVoxPopuli))
+  * [#338](https://github.com/ember-cli/ember-app-blueprint/pull/338) Use useRecommendedStore and drop @warp-drive/legacy ([@NullVoxPopuli-ai-agent](https://github.com/NullVoxPopuli-ai-agent))
+  * [#336](https://github.com/ember-cli/ember-app-blueprint/pull/336) Upgrade qunit to v3 and ember-welcome-page to 8.0.6 in the app blueprint ([@NullVoxPopuli-ai-agent](https://github.com/NullVoxPopuli-ai-agent))
+  * [#335](https://github.com/ember-cli/ember-app-blueprint/pull/335) Prepare 7.5 Alpha ([@mansona](https://github.com/mansona))
+
+#### :bug: Bug Fix
+* `@ember/app-blueprint`
+  * [#333](https://github.com/ember-cli/ember-app-blueprint/pull/333) Don't pass --cache to eslint in TypeScript apps ([@aklkv](https://github.com/aklkv))
+
+#### Committers: 4
+- @NullVoxPopuli's reduced-access machine account for AI usage ([@NullVoxPopuli-ai-agent](https://github.com/NullVoxPopuli-ai-agent))
+- Alexey Kulakov ([@aklkv](https://github.com/aklkv))
+- Chris Manson ([@mansona](https://github.com/mansona))
+- [@NullVoxPopuli](https://github.com/NullVoxPopuli)
+
 ## Release (2026-11-13)
 
 * @ember/app-blueprint 7.4.1 (patch)
