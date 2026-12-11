@@ -209,8 +209,8 @@ packages:
   '@ember-tooling/classic-build-app-blueprint@7.4.0':
     resolution: {integrity: sha512-qe+dlF4gJE0Dk/MS4aEUjauAG7hT7+qev6lPES4V+0tUFFKn0+GGWAN4Lx/QtNJ8HhFBjz/juSxVvVJnH07QSA==}
 
-  '@ember/app-blueprint@7.4.0':
-    resolution: {integrity: sha512-yZeXUaVwjU75ga9F66ME4+Jv67Bzpxs4UlONpU+WFQ8676LZWUGhwLwm92Ob/ZniC6ahAx5Iy7iyFixRG98Stw==}
+  '@ember/app-blueprint@7.4.1':
+    resolution: {integrity: sha512-wwEdPUuCb9j1CsfWynWG7RGMxOfaCbC8KVjJyvcDY+EeDC2JcSFtE5ftJlSInv8fv4M0SjZYacGG7oJK3cLXYw==}
 
   '@esbuild/aix-ppc64@0.25.10':
     resolution: {integrity: sha512-0NFWnA+7l41irNuaSVlLfgNT12caWJVLzp5eAVhZ0z1qpxbockccEt3s+149rE64VUI3Ml2zt8Nv5JVc4QXTsw==}
@@ -4151,7 +4151,7 @@ snapshots:
     transitivePeerDependencies:
       - supports-color
 
-  '@ember/app-blueprint@7.4.0':
+  '@ember/app-blueprint@7.4.1':
     dependencies:
       ejs: 3.1.10
       ember-cli-string-utils: 1.1.0
@@ -5512,7 +5512,7 @@ snapshots:
       '@ember-tooling/blueprint-model': 0.7.1
       '@ember-tooling/classic-build-addon-blueprint': 7.4.0
       '@ember-tooling/classic-build-app-blueprint': 7.4.0
-      '@ember/app-blueprint': 7.4.0
+      '@ember/app-blueprint': 7.4.1
       '@pnpm/find-workspace-dir': 1000.1.5
       babel-remove-types: 2.0.0
       broccoli: 4.0.0
