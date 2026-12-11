@@ -107,7 +107,7 @@ You can use [this saved search](https://github.com/ember-cli/ember-app-blueprint
 
 ### Beta release from the `beta` branch
 
-- run `scripts/promote-alpha.sh`
+- run `scripts/next-alpha.sh`
   - the script reads the alpha version from `origin/main`, and makes a branch like `merge-release-6-5`
   - if the script stops on merge conflicts, resolve them, `git add` the files, and run the script again
 

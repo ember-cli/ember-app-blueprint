@@ -2,7 +2,7 @@
 # Automates "Beta release from the `beta` branch" in RELEASE.md.
 # Safe to re-run: each step skips itself when its work is already done.
 #
-# Usage: scripts/promote-alpha.sh
+# Usage: scripts/next-alpha.sh
 set -o errexit -o nounset -o pipefail
 
 repo=ember-cli/ember-app-blueprint
