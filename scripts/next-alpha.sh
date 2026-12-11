@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Automates "Beta release from the `beta` branch" in RELEASE.md.
+# Automates "Alpha release from the `main` branch" in RELEASE.md.
 # Safe to re-run: each step skips itself when its work is already done.
 #
 # Usage: scripts/next-alpha.sh
@@ -10,23 +10,24 @@ cd "$(git rev-parse --show-toplevel)"
 
 git fetch origin
 
-alpha_version=$(git show origin/main:package.json | jq --raw-output .version)
-[[ $alpha_version =~ ^([0-9]+)\.([0-9]+)\.([0-9]+)-alpha\.[0-9]+$ ]] || {
-  echo "Expected an alpha version on origin/main, found $alpha_version." >&2
+# Read beta, not main: main's version changes once this PR merges, beta's does not.
+beta_version=$(git show origin/beta:package.json | jq --raw-output .version)
+[[ $beta_version =~ ^([0-9]+)\.([0-9]+)\.[0-9]+-beta\.[0-9]+$ ]] || {
+  echo "Expected a beta version on origin/beta, found $beta_version." >&2
   exit 1
 }
-major=${BASH_REMATCH[1]} minor=${BASH_REMATCH[2]} patch=${BASH_REMATCH[3]}
-beta_version="$major.$minor.$patch-beta.0"
+major=${BASH_REMATCH[1]} minor=$((BASH_REMATCH[2] + 1))
+alpha_version="$major.$minor.0-alpha.0"
 # The version is in the name because each release gets its own merge PR.
-branch="merge-release-$major-$minor"
+branch="merge-beta-$major-$minor"
 
-# Usage: merge <ref> <package.json version> [ours:<path> | theirs:<path> | theirs-on-conflict:<path>]...
+# Usage: merge <ref> [ours:<path> | theirs:<path> | theirs-on-conflict:<path>]...
 #   ours / theirs:       keep the whole file from HEAD / <ref>
 #   theirs-on-conflict:  merge as usual, but take <ref>'s side of each conflict
-# The release-plan config in package.json always stays as it is on beta.
+# The version and release-plan config in package.json always stay as they are on main.
 merge() {
-  local ref=$1 version=$2 entry path source
-  shift 2
+  local ref=$1 entry path source
+  shift
 
   if git merge-base --is-ancestor "$ref" HEAD; then
     echo "$ref is already merged"
@@ -68,7 +69,8 @@ merge() {
     exit 1
   fi
 
-  local release_plan
+  local version release_plan
+  version=$(git show HEAD:package.json | jq --raw-output .version)
   release_plan=$(git show HEAD:package.json | jq '."release-plan"')
   jq --arg v "$version" --argjson rp "$release_plan" '.version = $v | ."release-plan" = $rp' package.json > package.json.tmp
   mv package.json.tmp package.json
@@ -84,46 +86,52 @@ merge() {
   git commit --no-edit
 }
 
-if git show-ref --verify --quiet "refs/heads/$branch"; then
+# git refuses to switch during a merge, even to the current branch.
+if [[ $(git branch --show-current) == "$branch" ]]; then
+  echo "already on $branch"
+elif git show-ref --verify --quiet "refs/heads/$branch"; then
   git switch "$branch"
 else
-  git switch --no-track --create "$branch" origin/beta
+  git switch --no-track --create "$branch" origin/main
 fi
 
 # Only release-plan's workflows may change these files.
-merge origin/release "$(git show HEAD:package.json | jq --raw-output .version)" \
-  ours:.release-plan.json \
-  ours:.github/workflows/plan-beta-release.yml \
-  ours:.github/workflows/publish.yml
-
-# CHANGELOG.md must match origin/release, which the first merge brought in.
 # The dependency update and pnpm install below set the ranges and the lockfile again,
-# so main's side of a conflict is only a start.
-merge origin/main "$beta_version" \
+# so beta's side of a conflict is only a start.
+merge origin/beta \
   ours:.release-plan.json \
-  ours:CHANGELOG.md \
+  ours:.github/workflows/plan-alpha-release.yml \
+  ours:.github/workflows/publish.yml \
   theirs-on-conflict:package.json \
   theirs-on-conflict:files/package.json \
   theirs:pnpm-lock.yaml
 
-pnpm dlx update-blueprint-deps --filter ember-source --tag beta package.json files/package.json
+if [[ $(jq --raw-output .version package.json) == "$alpha_version" ]]; then
+  echo "package.json is already at $alpha_version"
+else
+  jq --arg v "$alpha_version" '.version = $v' package.json > package.json.tmp
+  mv package.json.tmp package.json
+  git commit --message "update to the next alpha version" -- package.json
+fi
+
+pnpm dlx update-blueprint-deps --filter ember-source --tag alpha package.json files/package.json
 pnpm dlx update-blueprint-deps --filter '.*' package.json files/package.json
 pnpm install
 
 dep_files=(package.json files/package.json pnpm-lock.yaml)
 if git diff --quiet -- "${dep_files[@]}"; then
-  echo "blueprint dependencies are already at beta"
+  echo "blueprint dependencies are already at alpha"
 else
-  git commit --message "update blueprint dependencies to beta" -- "${dep_files[@]}"
+  git commit --message "update blueprint dependencies to alpha" -- "${dep_files[@]}"
 fi
 
 git push --set-upstream origin "$branch"
 
-pr=$(gh pr list --repo "$repo" --head "$branch" --base beta --state open --json url --jq '.[0].url')
+pr=$(gh pr list --repo "$repo" --head "$branch" --base main --state open --json url --jq '.[0].url')
 if [[ -z $pr ]]; then
-  pr=$(gh pr create --repo "$repo" --base beta --head "$branch" --label enhancement \
-    --title "Prepare $major.$minor-beta" \
-    --body "Merges \`release\` and \`main\` into \`beta\`, and updates all blueprint dependencies to beta, for the $major.$minor beta release.")
+  pr=$(gh pr create --repo "$repo" --base main --head "$branch" --label enhancement \
+    --title "Prepare $major.$minor-alpha" \
+    --body "Merges \`beta\` into \`main\`, moves to $alpha_version, and updates all blueprint dependencies to alpha.")
 else
   gh pr edit "$pr" --repo "$repo" --add-label enhancement >/dev/null
 fi

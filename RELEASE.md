@@ -35,7 +35,7 @@ You can use [this saved search](https://github.com/ember-cli/ember-app-blueprint
 
 ### Initial Stable Release from the `release` branch
 
-- run `scripts/promote-beta.sh <major.minor>` e.g. `scripts/promote-beta.sh 6.4`
+- run `scripts/promote-beta-to-stable.sh <major.minor>` e.g. `scripts/promote-beta-to-stable.sh 6.4`
   - if the script stops on merge conflicts, resolve them, `git add` the files, and run the script again
 
 <details><summary>How to do what the script does manually</summary>
@@ -102,12 +102,12 @@ You can use [this saved search](https://github.com/ember-cli/ember-app-blueprint
 - check that the `Prepare Release` PR has been correctly opened by `release-plan`
   - note: if there are a lot of unrelated PRs (e.g. for previous releases) that you don't want in the release notes you can add the `ignore` label to them
 - Merge the `Prepare Release` branch when you are ready to release
-- Check the `Release Stable` GitHub action to make sure the release succeeded
+- Check the `Publish` GitHub action to make sure the release succeeded
 
 
 ### Beta release from the `beta` branch
 
-- run `scripts/next-alpha.sh`
+- run `scripts/promote-alpha-to-beta.sh`
   - the script reads the alpha version from `origin/main`, and makes a branch like `merge-release-6-5`
   - if the script stops on merge conflicts, resolve them, `git add` the files, and run the script again
 
@@ -150,18 +150,28 @@ You can use [this saved search](https://github.com/ember-cli/ember-app-blueprint
   - note: the release-plan config will automatically make this version a pre-release
   - note: if there are a lot of PRs for previous releases that you don't want in the release notes you can add the `ignore` label to them
 - Merge the `Prepare Beta Release` when you are ready to release the next beta version
-- Check the `Release Beta` GitHub action to make sure the release succeeded
+- Check the `Publish` GitHub action to make sure the release succeeded
 
 
 ### Alpha release from the `main` branch
 
+- run `scripts/next-alpha.sh`
+  - the script reads the beta version from `origin/beta`, and makes a branch like `merge-beta-6-7`
+  - if the script stops on merge conflicts, resolve them, `git add` the files, and run the script again
+
+<details><summary>How to do what the script does manually</summary>
+
 - fetch latest from origin `git fetch`
-- create a new branch to merge `beta` into `main` e.g. `git checkout --no-track -b merge-beta origin/main`
+- create a new branch to merge `beta` into `main` e.g. `git checkout --no-track -b merge-beta-6-7 origin/main`
 - merge beta into this new branch e.g. `git merge origin/beta --no-ff`
   - **make sure to not update the .release-plan file** this should only ever be changed by the release-plan github scripts
   - make sure to not update the `release-plan` config section to the `package.json` during this step.
   - **make sure to not update any .github/workflows/plan-alpha-release.yml file** this should still plan an alpha release
-  - **make sure to not update any .github/workflows/publish-alpha.yml file** this should still publish an alpha release
+  - **make sure to not update any .github/workflows/publish.yml file** this should still publish an alpha release
+  - make sure to not update the version in the package.json during this step, that step comes next
+  - if `package.json` or `files/package.json` has conflicts in dependency ranges, take the `origin/beta` side. A later step updates those ranges again.
+  - if `pnpm-lock.yaml` has conflicts, take the `origin/beta` copy. `pnpm install` rebuilds it in a later step.
+  - commit this merge
 - manually update the version in package.json to be the next alpha.
   - e.g. if the current alpha is `"version": "6.6.0-alpha.3",` update it to be `"version": "6.7.0-alpha.0",`
 - commit this change to the version in package.json: `git commit -am "update to the next alpha version"`
@@ -172,16 +182,20 @@ You can use [this saved search](https://github.com/ember-cli/ember-app-blueprint
   pnpm dlx update-blueprint-deps --filter '.*' package.json files/package.json
   ```
 
+- run `pnpm install` to make sure the lock file is up to date
 - commit this update `git commit -am "update blueprint dependencies to alpha"`
-- push and open a PR targeting `main` with a PR title like `Prepare 6.6-alpha`
-- mark this PR as an `enchancement`
+- push and open a PR targeting `main` with a PR title like `Prepare 6.7-alpha`
+- mark this PR as an `enhancement`
+
+</details>
+
 - check that everything is ok i.e. CI passes
 - merge the `merge-beta` branch into `main` in GitHub
 - check that the `Prepare Alpha Release` PR has been correctly opened by `release-plan`
   - note: the release-plan config will automatically make this version a pre-release
   - note: if there are a lot of PRs for previous releases that you don't want in the release notes you can add the `ignore` label to them
 - Merge the `Prepare Alpha Release` when you are ready to release the next alpha version
-- Check the `Release Alpha` GitHub action to make sure the release succeeded
+- Check the `Publish` GitHub action to make sure the release succeeded
 
 ### Update all packages
 
