@@ -191,18 +191,8 @@ module.exports = {
     return fileInfo;
   },
 
-  updatePackageJson(options, content) {
+  updatePackageJson(_options, content) {
     let contents = JSON.parse(content);
-
-    if (options.npm) {
-      /**
-       * `@rollup/plugin-babel` has the peer `@babel/core ^7`.
-       * pnpm only warns, but npm fails to install.
-       */
-      contents.overrides = {
-        '@rollup/plugin-babel': { '@babel/core': '$@babel/core' },
-      };
-    }
 
     return stringifyAndNormalize(contents);
   },
